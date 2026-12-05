@@ -1,5 +1,5 @@
 // Sube la versión cada vez que cambies recibo.html para forzar la actualización
-const CACHE = "recibo-v1";
+const CACHE = "recibo-v2";
 const ARCHIVOS = ["./recibo.html", "./sw.js"];
 
 self.addEventListener("install", e => {
