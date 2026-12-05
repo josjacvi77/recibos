@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<?function formatearMoneda(valor) {
+  valor = parseFloat(valor || 0);
+  return valor.toLocaleString('es-MX', { style: 'currency', currency: 'MXN' });
+}?>  
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Recibo de Pago</title>
+  <style>
+    :root{
+      --ticket-width: 80mm;
+      --font-size-root: 26px;
+      --ink: #000;
+    }
+
+    *{ box-sizing:border-box; }
+    html{ font-size: var(--font-size-root); }
+    body{
+      margin:0; padding:0; color:var(--ink); background:#fff;
+      font-family: "Courier New", Courier, monospace;
+    }
+
+    .ticket{
+      width: var(--ticket-width);
+      margin: 12px auto;
+      padding: 10px;
+      background: #fff;
+      text-align: center;
+    }
+
+    img.logo{
+      max-width: 180px;
+      margin: 0 auto 10px;
+      display:block;
+    }
+
+    h1{
+      font-size: 1.2rem;
+      margin: 6px 0;
+      font-weight: bold;
+    }
+
+    .folio{
+      margin: 4px 0 10px;
+      font-size: 0.9rem;
+    }
+
+    .section{
+      margin: 8px 0;
+    }
+
+    .label{
+      font-weight:bold;
+      display:block;
+      margin-top:6px;
+      font-size:0.85rem;
+    }
+
+    .cont{
+      font-weight:bold;
+      font-size:1.2rem;
+      display:block;
+      margin-top:6px;
+    }
+
+    .client{
+      border-top:1px solid #000;
+      border-bottom:1px solid #000;
+      padding:6px 0;
+      margin:8px 0;
+      font-weight:bold;
+      font-size:1.1rem;
+      text-transform: uppercase;
+    }
+
+    .data-table{
+      width:100%;
+      text-align:left;
+      margin-top:8px;
+      font-size:0.95rem;
+    }
+    .data-table td{
+      padding:3px 0;
+    }
+    .data-table td:last-child{
+      text-align:right;
+      font-weight:bold;
+    }
+
+    .next-date{
+      margin:10px 0;
+      font-size:0.95rem;
+    }
+    .next-date span{
+      font-weight:bold;
+    }
+
+    .receiver{
+      margin:10px 0;
+      font-size:0.95rem;
+      font-weight:bold;
+    }
+
+    .notes{
+      margin:10px 0;
+      font-size:0.95rem;
+      text-align:left;
+    }
+
+    .Situacion{
+      margin:10px 0;
+      font-size:1.2rem;
+      font-weight:bold;
+      text-align:center;
+    }
+
+    .thanks{
+      font-weight:bold;
+      margin:12px 0;
+      font-size:1rem;
+    }
+
+    .footer{
+      margin-top:8px;
+      font-size:0.85rem;
+      border-top:1px solid #000;
+      padding-top:6px;
+      text-align:center;
+    }
+
+    @media print{
+      body{ background:#fff; }
+      .ticket{ margin:0; box-shadow:none; }
+    }
+    @page{ size: var(--ticket-width) auto; margin: 0; }
+  </style>
+</head>
+<body>
+  <div class="ticket">
+    <img src="C:\Proyecto\Recursos\Iconos\Logo.jpeg" alt="Logo" class="logo" />
+    <br>
+    <h1>RECIBO DE PAGO</h1>
+    <br>
+    <div class="folio"><span class="label">Ticket de Pago:</span><span>c17fcdae</span></div>
+
+    <div class="section">
+      <span class="label">Fecha de Pago</span><span>22/10/2026 08:51:03 a. m.</span>
+    </div>
+
+    <div class="cont">
+      <span class="label">Cliente: </span> <span>53743</span>
+    </div>
+
+    <div class="client">
+      <div class="cte"><span class="label"></span> <span>MARTIN SANCHEZ FABIAN</span></div>
+    </div>
+
+    <table class="data-table">
+      <tr>
+        <td>Saldo Anterior</td>
+        <td class="right-align">$500.00</td>
+      </tr>
+      <tr>
+        <td>Importe Pago</td>
+        <td class="right-align">$200.00</td>
+      </tr>
+      <tr>
+        <td>Saldo Actual</td>
+        <td class="right-align">$300.00</td>
+      </tr>
+    </table>
+
+    <div class="next-date">Próximo Pago: 06/11/2026</div>
+
+    <div class="receiver">
+      <span class="label">Ejecutivo: </span> <span>Juan Manuel Fuentes Vasquez</span>
+    </div>
+
+    <div class="notes">
+      <span class="label">Notas: </span> <span>Pago su nieto el cliente no dej� su pago</span>
+    </div>
+
+    <div class="Situacion"><span>Activo</span></div>
+
+  
+    <div class="thanks">¡Gracias por su aportación!</div>
+
+    <div class="footer">
+      <strong>PLUMA ROJA EDICIONES</strong><br />
+      Calle Vancouver #131, Col. 3 de Agosto<br />
+      Morelia, Michoacán<br />
+      Tel: (443)2 32 02 85<br />
+    </div>
+  </div>
+//  <script>
+//      window.onload = function () {
+//      window.print();
+//     };
+//  </script>
+</body>
+</html>
+''''
